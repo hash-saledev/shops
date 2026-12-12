@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sakura Roll — доставка суши</title>
+<meta name="description" content="Sakura Roll — demo sushi delivery layout for Dubai: menu, cart, coupons and checkout.">
+<meta name="theme-color" content="#fff8ef" id="themeColor">
+<meta name="color-scheme" content="light dark">
+
+<!-- Favicon: inline SVG nigiri, no image file -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff9f1c'/%3E%3Crect x='12' y='34' width='40' height='16' rx='8' fill='%23fff8ef'/%3E%3Cpath d='M12 34c0-9 9-16 20-16s20 7 20 16z' fill='%23e63946'/%3E%3Crect x='26' y='18' width='11' height='32' rx='5' fill='%232b2437'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#top">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect x="10" y="34" width="44" height="17" rx="8" fill="currentColor" opacity=".18"/>
+        <path d="M12 34c0-9 9-16 20-16s20 7 20 16z" fill="#e63946"/>
+        <rect x="27" y="18" width="10" height="33" rx="5" fill="#2b2437"/>
+      </svg>
+      <span class="logo-text">Sakura<span>Roll</span></span>
+    </a>
+
+    <form class="search" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" autocomplete="off" data-i18n-placeholder="search.placeholder" data-i18n-aria-label="aria.search">
+    </form>
+
+    <div class="actions">
+      <!-- Language -->
+      <div class="drop" id="langDrop">
+        <button class="icon-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria-label="aria.lang">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg>
+          <span class="lang-code" id="langCode">EN</span>
+        </button>
+        <div class="menu lang-menu" id="langMenu" role="listbox" data-i18n-aria-label="aria.lang"></div>
+      </div>
+
+      <!-- Theme -->
+      <button class="icon-btn theme-btn" id="themeBtn" aria-pressed="false" data-i18n-aria-label="aria.theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
+
+      <!-- Auth / account -->
+      <button class="icon-btn" id="authBtn" data-i18n-aria-label="aria.login">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20c.8-3.7 3.8-5.5 7.5-5.5s6.7 1.8 7.5 5.5"/></svg>
+      </button>
+      <div class="drop account" id="account" hidden>
+        <button class="avatar" id="avatarBtn" aria-haspopup="menu" aria-expanded="false"><span id="avatarInitial">S</span></button>
+        <div class="menu" id="accMenu" role="menu">
+          <div class="menu-head"><b id="menuName"></b><small id="menuEmail"></small></div>
+          <button role="menuitem" data-acc="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20c.8-3.7 3.8-5.5 7.5-5.5s6.7 1.8 7.5 5.5"/></svg><span data-i18n="account.menu.profile"></span></button>
+          <button role="menuitem" data-acc="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3z"/></svg><span data-i18n="account.menu.orders"></span></button>
+          <button role="menuitem" data-acc="logout" class="danger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h9"/></svg><span data-i18n="account.menu.logout"></span></button>
+        </div>
+      </div>
+
+      <!-- Cart -->
+      <button class="icon-btn cart-btn" id="cartBtn" aria-controls="cart" aria-expanded="false" data-i18n-aria-label="aria.cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h2l2.4 10.4A2 2 0 0 0 10.3 17h7.4a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-glow g1"></div>
+      <div class="hero-glow g2"></div>
+      <span class="float f1" aria-hidden="true">🍣</span>
+      <span class="float f2" aria-hidden="true">🥢</span>
+      <span class="float f3" aria-hidden="true">🌸</span>
+      <span class="float f4" aria-hidden="true">🍥</span>
+
+      <div class="hero-copy">
+        <p class="pill"><span class="dot"></span><span data-i18n="hero.badge"></span></p>
+        <h1 id="heroTitle">Sakura Roll<span class="accent">.</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub"></p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#menu" data-i18n="hero.cta"></a>
+          <span class="demo-chip" data-i18n="demo.badge"></span>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div><dt data-i18n="hero.stat.dishes"></dt><dd>18</dd></div>
+        <div><dt data-i18n="hero.stat.min"></dt><dd>40</dd></div>
+        <div><dt data-i18n="hero.stat.rating"></dt><dd>4.9</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= MENU ================= -->
+    <section id="menu" aria-labelledby="menuTitle">
+      <nav class="cats" id="cats" aria-label="Categories"></nav>
+
+      <div class="toolbar">
+        <h2 id="menuTitle" data-i18n="menu.title"></h2>
+        <div class="controls">
+          <div class="chips" id="filters" role="group">
+            <button class="chip" data-filter="spicy" aria-pressed="false">🌶️ <span data-i18n="filter.spicy"></span></button>
+            <button class="chip" data-filter="veg" aria-pressed="false">🥑 <span data-i18n="filter.veg"></span></button>
+            <button class="chip" data-filter="fav" aria-pressed="false">♡ <span data-i18n="filter.fav"></span></button>
+          </div>
+          <label class="sort">
+            <span class="sr-only" data-i18n="menu.sort"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>
+            <select id="sort">
+              <option value="popular" data-i18n="sort.popular"></option>
+              <option value="cheap" data-i18n="sort.cheap"></option>
+              <option value="expensive" data-i18n="sort.expensive"></option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ================= COUPONS ================= -->
+    <section class="coupons" aria-labelledby="couponsTitle">
+      <div class="sec-head">
+        <h2 id="couponsTitle" data-i18n="coupons.title"></h2>
+        <p data-i18n="coupons.sub"></p>
+      </div>
+      <div class="tickets" id="tickets"></div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="how" aria-labelledby="howTitle">
+      <div class="sec-head">
+        <h2 id="howTitle" data-i18n="how.title"></h2>
+        <p data-i18n="how.sub"></p>
+      </div>
+      <ol class="steps3">
+        <li><span class="num">1</span><span class="ico" aria-hidden="true">🍱</span><h3 data-i18n="how.s1t"></h3><p data-i18n="how.s1d"></p></li>
+        <li><span class="num">2</span><span class="ico" aria-hidden="true">💳</span><h3 data-i18n="how.s2t"></h3><p data-i18n="how.s2d"></p></li>
+        <li><span class="num">3</span><span class="ico" aria-hidden="true">🛵</span><h3 data-i18n="how.s3t"></h3><p data-i18n="how.s3d"></p></li>
+      </ol>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="reviews" aria-labelledby="revTitle">
+      <div class="sec-head">
+        <h2 id="revTitle" data-i18n="reviews.title"></h2>
+        <p data-i18n="reviews.sub"></p>
+      </div>
+      <div class="rev-grid">
+        <article class="review">
+          <p class="stars" aria-hidden="true">★★★★★</p>
+          <p data-i18n="reviews.r1d"></p>
+          <footer><span class="rev-ava" aria-hidden="true">A</span><span data-i18n="reviews.r1a"></span></footer>
+        </article>
+        <article class="review">
+          <p class="stars" aria-hidden="true">★★★★★</p>
+          <p data-i18n="reviews.r2d"></p>
+          <footer><span class="rev-ava" aria-hidden="true">D</span><span data-i18n="reviews.r2a"></span></footer>
+        </article>
+        <article class="review">
+          <p class="stars" aria-hidden="true">★★★★☆</p>
+          <p data-i18n="reviews.r3d"></p>
+          <footer><span class="rev-ava" aria-hidden="true">O</span><span data-i18n="reviews.r3a"></span></footer>
+        </article>
+        <article class="review">
+          <p class="stars" aria-hidden="true">★★★★★</p>
+          <p data-i18n="reviews.r4d"></p>
+          <footer><span class="rev-ava" aria-hidden="true">L</span><span data-i18n="reviews.r4a"></span></footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CART ================= -->
+  <aside class="cart" id="cart" aria-labelledby="cartTitle">
+    <header class="cart-head">
+      <h2 id="cartTitle" data-i18n="cart.title"></h2>
+      <button class="x" id="cartClose" data-i18n-aria-label="aria.close">✕</button>
+    </header>
+
+    <div class="cart-body">
+      <ul class="items" id="items"></ul>
+
+      <div class="promo">
+        <div class="promo-row">
+          <input id="promoInput" autocomplete="off" data-i18n-placeholder="cart.promo.placeholder" data-i18n-aria-label="cart.promo.placeholder">
+          <button class="btn ghost" id="promoApply" data-i18n="cart.promo.apply"></button>
+        </div>
+        <div class="promo-on" id="promoOn" hidden></div>
+      </div>
+
+      <dl class="sum">
+        <div><dt data-i18n="cart.subtotal"></dt><dd id="sub">0</dd></div>
+        <div class="disc-row" id="discRow" hidden><dt data-i18n="cart.discount"></dt><dd id="disc">0</dd></div>
+        <div><dt data-i18n="cart.delivery"></dt><dd id="ship">0</dd></div>
+        <div class="tot"><dt data-i18n="cart.total"></dt><dd id="total">0</dd></div>
+      </dl>
+      <p class="free-hint" id="freeHint"></p>
+
+      <button class="btn primary go" id="checkoutBtn" data-i18n="cart.checkout"></button>
+      <p class="note" data-i18n="demo.note"></p>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div>
+      <p class="logo-text">Sakura<span>Roll</span></p>
+      <p data-i18n="footer.tag"></p>
+    </div>
+    <p class="note" data-i18n="footer.demo"></p>
+    <p class="note" data-i18n="footer.copy"></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" data-i18n-aria-label="aria.toTop">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M12 5l-6 6M12 5l6 6"/></svg>
+</button>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="sheet auth-sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="x" data-close data-i18n-aria-label="aria.close">✕</button>
+    <h2 id="authTitle" data-i18n="auth.title"></h2>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="register" class="on" aria-selected="true" data-i18n="auth.tab.register"></button>
+      <button role="tab" data-tab="login" aria-selected="false" data-i18n="auth.tab.login"></button>
+    </div>
+
+    <form id="authForm" novalidate>
+      <label class="field" data-field="name">
+        <span data-i18n="auth.name"></span>
+        <input id="aName" name="name" autocomplete="name" data-i18n-placeholder="auth.name.ph">
+        <small class="err" aria-live="polite"></small>
+      </label>
+
+      <label class="field" data-field="email">
+        <span data-i18n="auth.email"></span>
+        <input id="aEmail" name="email" type="email" inputmode="email" autocomplete="email" data-i18n-placeholder="auth.email.ph">
+        <small class="err" aria-live="polite"></small>
+      </label>
+
+      <label class="field" data-field="password">
+        <span data-i18n="auth.password"></span>
+        <span class="pass-wrap">
+          <input id="aPass" name="password" type="password" autocomplete="current-password" data-i18n-placeholder="auth.password.ph">
+          <button type="button" class="pass-toggle" id="passToggle" aria-pressed="false" data-i18n-aria-label="auth.show">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          </button>
+        </span>
+        <small class="err" aria-live="polite"></small>
+      </label>
+
+      <button type="submit" class="btn primary wide" id="authSubmit">
+        <span class="lbl" data-i18n="auth.submit.register"></span>
+        <span class="spin" aria-hidden="true"></span>
+      </button>
+      <p class="hint" id="authHint" hidden></p>
+    </form>
+    <p class="note" data-i18n="auth.demo"></p>
+  </div>
+</div>
+
+<!-- ================= QUICK VIEW ================= -->
+<div class="modal" id="dishModal" aria-hidden="true">
+  <div class="sheet dish-sheet" role="dialog" aria-modal="true" aria-labelledby="dishTitle">
+    <button class="x" data-close data-i18n-aria-label="aria.close">✕</button>
+    <div class="dish-hero" id="dishHero"></div>
+    <div class="dish-info">
+      <div class="badges" id="dishBadges"></div>
+      <h2 id="dishTitle"></h2>
+      <p class="meta" id="dishMeta"></p>
+      <p class="desc" id="dishDesc"></p>
+      <h3 data-i18n="quick.ingredients"></h3>
+      <ul class="ing" id="dishIng"></ul>
+      <div class="buy-row">
+        <div class="stepper">
+          <button type="button" data-q="-1" aria-label="−">−</button>
+          <span id="dishQty">1</span>
+          <button type="button" data-q="1" aria-label="+">+</button>
+        </div>
+        <button class="btn primary" id="dishAdd"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHECKOUT ================= -->
+<div class="modal" id="checkoutModal" aria-hidden="true">
+  <div class="sheet order-sheet" role="dialog" aria-modal="true" aria-labelledby="ckTitle">
+    <header class="sheet-head">
+      <h2 id="ckTitle" data-i18n="checkout.title"></h2>
+      <button class="x" data-close data-i18n-aria-label="aria.close">✕</button>
+    </header>
+
+    <ol class="steps-bar" id="ckSteps">
+      <li class="on"><span>1</span><em data-i18n="checkout.step.address"></em></li>
+      <li><span>2</span><em data-i18n="checkout.step.payment"></em></li>
+      <li><span>3</span><em data-i18n="checkout.step.confirm"></em></li>
+    </ol>
+
+    <div class="order-body">
+      <!-- STEP 1 -->
+      <div class="step" data-step="1">
+        <div class="form">
+          <label class="field" data-field="ckName">
+            <span data-i18n="checkout.name"></span>
+            <input id="ckName" autocomplete="name">
+            <small class="err"></small>
+          </label>
+          <label class="field" data-field="ckPhone">
+            <span data-i18n="checkout.phone"></span>
+            <input id="ckPhone" type="tel" inputmode="tel" autocomplete="tel" data-i18n-placeholder="checkout.phone.ph">
+            <small class="err"></small>
+          </label>
+          <label class="field" data-field="ckAddr">
+            <span data-i18n="checkout.address"></span>
+            <input id="ckAddr" autocomplete="street-address" data-i18n-placeholder="checkout.address.ph">
+            <small class="err"></small>
+          </label>
+          <label class="field" data-field="ckNote">
+            <span data-i18n="checkout.comment"></span>
+            <input id="ckNote" data-i18n-placeholder="checkout.comment.ph">
+            <small class="err"></small>
+          </label>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" data-step="2" hidden>
+        <div class="pay-grid" id="payGrid">
+          <label class="pay"><input type="radio" name="pay" value="card" checked><span class="pay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></span><span data-i18n="checkout.pay.card"></span></label>
+          <label class="pay"><input type="radio" name="pay" value="apple"><span class="pay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3c-1.3.1-2.6.8-3.4 1.8-.7.9-1.3 2.2-1.1 3.4 1.4.1 2.7-.7 3.5-1.7.8-1 1.2-2.2 1-3.5zM12.1 8.9c-1.8 0-3.4 1-4.3 1-.9 0-2.2-1-3.7-1C2.3 8.9.7 10.8.7 14c0 2 .8 4.1 1.9 5.6.9 1.3 1.8 2.4 3.1 2.4 1.2 0 1.7-.8 3.3-.8s2 .8 3.3.8c1.3 0 2.2-1.2 3.1-2.5.6-.9 1.1-2 1.3-3.1-2.3-.9-2.7-4.2-.2-5.4-.9-1.3-2.6-2.1-4.4-2.1z"/></svg></span><span data-i18n="checkout.pay.apple"></span></label>
+          <label class="pay"><input type="radio" name="pay" value="google"><span class="pay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.3c-.2 1.2-.9 2.3-1.9 3v2.5h3.1c1.8-1.7 3-4.2 3-7.2z"/><path d="M12 22c2.7 0 4.9-.9 6.5-2.4l-3.1-2.5c-.9.6-2 .9-3.4.9-2.6 0-4.8-1.7-5.6-4.1H3.2v2.6C4.9 19.6 8.2 22 12 22z"/><path d="M6.4 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3.2C2.4 9 2 10.4 2 12s.4 3 1.2 4.5l3.2-2.6z"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 2.9 14.7 2 12 2 8.2 2 4.9 4.4 3.2 7.5l3.2 2.6C7.2 7.6 9.4 5.9 12 5.9z"/></svg></span><span data-i18n="checkout.pay.google"></span></label>
+          <label class="pay"><input type="radio" name="pay" value="cash"><span class="pay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M6 9v6M18 9v6"/></svg></span><span data-i18n="checkout.pay.cash"></span></label>
+          <label class="pay"><input type="radio" name="pay" value="terminal"><span class="pay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="2.5"/><path d="M8 7h8M8 11h5"/><path d="M8 21h8"/><rect x="6" y="16" width="12" height="5" rx="2"/></svg></span><span data-i18n="checkout.pay.terminal"></span></label>
+          <label class="pay"><input type="radio" name="pay" value="samsung"><span class="pay-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M8 12h8"/><circle cx="12" cy="12" r="2"/></svg></span><span data-i18n="checkout.pay.samsung"></span></label>
+        </div>
+
+        <div class="card-area" id="cardArea">
+          <div class="credit-card" id="cardVisual" aria-hidden="true">
+            <span class="cc-brand" id="ccBrand">VISA</span>
+            <span class="cc-chip"></span>
+            <b class="cc-num" id="ccNum">•••• •••• •••• ••••</b>
+            <span class="cc-row"><small data-i18n="checkout.card.holder"></small><b id="ccName">YOUR NAME</b></span>
+            <span class="cc-bottom">
+              <span class="cc-cell"><small data-i18n="checkout.card.expiry"></small><b id="ccExp">MM/YY</b></span>
+              <span class="cc-cell"><small data-i18n="checkout.card.cvv"></small><b id="ccCvv">•••</b></span>
+            </span>
+          </div>
+
+          <div class="card-form">
+            <label class="field" data-field="ccNum">
+              <span data-i18n="checkout.card.number"></span>
+              <input id="ccNumInput" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="4242 4242 4242 4242">
+              <small class="err"></small>
+            </label>
+            <label class="field" data-field="ccName">
+              <span data-i18n="checkout.card.holder"></span>
+              <input id="ccNameInput" autocomplete="off" placeholder="AYSHA ALI">
+              <small class="err"></small>
+            </label>
+            <div class="two">
+              <label class="field" data-field="ccExp">
+                <span data-i18n="checkout.card.expiry"></span>
+                <input id="ccExpInput" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY">
+                <small class="err"></small>
+              </label>
+              <label class="field" data-field="ccCvv">
+                <span data-i18n="checkout.card.cvv"></span>
+                <input id="ccCvvInput" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="•••">
+                <small class="err"></small>
+              </label>
+            </div>
+            <p class="warn" data-i18n="checkout.card.demo"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" data-step="3" hidden>
+        <div class="review-order" id="reviewOrder"></div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="step success" data-step="4" hidden>
+        <svg class="check" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="28"/>
+          <path d="M19 33.5 28.5 43 46 23"/>
+        </svg>
+        <h2 data-i18n="success.title"></h2>
+        <p class="note" data-i18n="success.sub"></p>
+        <p class="order-num" id="orderNum"></p>
+        <p class="eta" data-i18n="success.eta"></p>
+        <button class="btn primary wide" id="successDone" data-i18n="success.done"></button>
+      </div>
+    </div>
+
+    <footer class="order-foot" id="orderFoot">
+      <button class="btn ghost" id="ckBack" data-i18n="checkout.back"></button>
+      <button class="btn primary" id="ckNext" data-i18n="checkout.next"></button>
+    </footer>
+  </div>
+</div>
+
+<!-- ================= ACCOUNT ================= -->
+<div class="modal" id="accountModal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+    <button class="x" data-close data-i18n-aria-label="aria.close">✕</button>
+    <h2 id="accTitle" data-i18n="account.title"></h2>
+    <div class="profile">
+      <span class="avatar big" id="accAvatar" aria-hidden="true">S</span>
+      <div><b id="accName"></b><small id="accEmail"></small><span class="demo-chip" data-i18n="demo.badge"></span></div>
+    </div>
+    <h3 data-i18n="account.orders"></h3>
+    <ul class="orders" id="ordersList"></ul>
+    <button class="btn ghost wide" id="accLogout" data-i18n="account.menu.logout"></button>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
